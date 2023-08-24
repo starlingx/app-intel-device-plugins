@@ -1,0 +1,16 @@
+Source: stx-intel-device-plugins-operator-helm
+Section: libs
+Priority: optional
+Maintainer: StarlingX Developers <starlingx-discuss@lists.starlingx.io>
+Build-Depends: debhelper-compat (= 13),
+ helm,
+ intel-device-plugins-operator-helm
+Standards-Version: 4.5.1
+Homepage: https://www.starlingx.io
+
+Package: stx-intel-device-plugins-operator-helm
+Section: libs
+Architecture: any
+Depends: ${misc:Depends}
+Description: StarlingX Intel Device Plugins Operator Application FluxCD Helm Charts
+ This package contains Fluxcd helm charts for the Intel Device Plugins Operator application.

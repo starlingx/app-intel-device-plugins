@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+export DH_VERBOSE = 1
+
+export ROOT = debian/tmp
+export APP_FOLDER = $(ROOT)/usr/lib/helm
+
+%:
+	dh $@
+
+override_dh_auto_build:
+
+	mkdir -p intel-device-plugins-operator
+	cp Chart.yaml intel-device-plugins-operator
+	cp -r crds/ intel-device-plugins-operator
+	cp -r templates/ intel-device-plugins-operator
+	cp values.yaml intel-device-plugins-operator
+
+	make intel-device-plugins-operator
+
+override_dh_auto_install:
+	# Install the app tar file.
+	install -d -m 755 $(APP_FOLDER)
+	install -p -D -m 755 intel-device-plugins-operator*.tgz $(APP_FOLDER)
+
+override_dh_auto_test:

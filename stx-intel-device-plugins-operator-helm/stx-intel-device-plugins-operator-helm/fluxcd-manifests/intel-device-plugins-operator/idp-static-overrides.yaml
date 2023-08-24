@@ -1,0 +1,11 @@
+#
+# Copyright (c) 2023 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+image:
+  repository: docker.io/intel/intel-deviceplugin-operator
+  tag: 0.27.1
+
+images:
+  rbac: gcr.io/kubebuilder/kube-rbac-proxy:v0.14.1

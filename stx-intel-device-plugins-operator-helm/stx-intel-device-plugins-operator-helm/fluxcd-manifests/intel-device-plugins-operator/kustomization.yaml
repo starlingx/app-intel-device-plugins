@@ -1,0 +1,18 @@
+#
+# Copyright (c) 2023 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+namespace: intel-device-plugins-operator
+resources:
+  - helmrelease.yaml
+secretGenerator:
+  - name: idp-static-overrides
+    files:
+      - idp-static-overrides.yaml
+  - name: idp-system-overrides
+    files:
+      - idp-system-overrides.yaml
+generatorOptions:
+  disableNameSuffixHash: true

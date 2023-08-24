@@ -1,0 +1,36 @@
+#
+# Copyright (c) 2023 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+apiVersion: "helm.toolkit.fluxcd.io/v2beta1"
+kind: HelmRelease
+metadata:
+  name: intel-device-plugins-operator
+  labels:
+    chart_group: intel-device-plugins-operator-charts
+spec:
+  releaseName: intel-device-plugins-operator
+  chart:
+    spec:
+      chart: intel-device-plugins-operator
+      version: 0.27.1
+      sourceRef:
+        kind: HelmRepository
+        name: stx-platform
+  interval: 1m
+  timeout: 30m
+  test:
+    enable: false
+  install:
+    disableHooks: false
+  upgrade:
+    disableHooks: false
+  valuesFrom:
+    - kind: Secret
+      name: idp-static-overrides
+      valuesKey: idp-static-overrides.yaml
+    - kind: Secret
+      name: idp-system-overrides
+      valuesKey: idp-system-overrides.yaml
