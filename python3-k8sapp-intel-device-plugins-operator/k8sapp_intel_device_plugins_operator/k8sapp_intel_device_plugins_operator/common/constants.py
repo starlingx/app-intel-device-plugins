@@ -16,3 +16,12 @@ HELM_CHART_INTEL_DEVICE_PLUGINS_OPERATOR = 'intel-device-plugins-operator'
 # Label
 HELM_COMPONENT_LABEL_INTEL_DEVICE_PLUGINS_OPERATOR = 'app.starlingx.io/component'
 HELM_COMPONENT_SUPPORTED_LABELS = ('platform', 'application')
+
+HELM_NFD_REQUIRED_PARAM = 'nfd-required'
+
+# These parameters refer to the Node Feature Discovery (NFD) application.
+# They should be kept in sync.
+# https://opendev.org/starlingx/app-node-feature-discovery.
+HELM_APP_NFD = 'node-feature-discovery'
+HELM_NS_NFD = 'node-feature-discovery'
+HELM_CHART_NFD = 'node-feature-discovery'

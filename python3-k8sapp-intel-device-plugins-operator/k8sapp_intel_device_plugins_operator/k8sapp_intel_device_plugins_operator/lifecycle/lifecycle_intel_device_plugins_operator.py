@@ -11,6 +11,7 @@
 from k8sapp_intel_device_plugins_operator.common import constants as app_constants
 from oslo_log import log as logging
 from sysinv.common import constants
+from sysinv.common import exception
 from sysinv.helm import lifecycle_base as base
 from sysinv.helm import lifecycle_utils
 import yaml
@@ -32,6 +33,12 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
         :param hook_info: LifecycleHookInfo object
 
         """
+        # Semantic Check
+        if (hook_info.lifecycle_type == constants.APP_LIFECYCLE_TYPE_SEMANTIC_CHECK
+                and hook_info.operation == constants.APP_APPLY_OP
+                and hook_info.relative_timing == constants.APP_LIFECYCLE_TIMING_PRE):
+            return self._pre_semantic_check(app, app_op)
+
         if hook_info.lifecycle_type == constants.APP_LIFECYCLE_TYPE_FLUXCD_REQUEST:
             if hook_info.operation == constants.APP_APPLY_OP:
                 if hook_info.relative_timing == constants.APP_LIFECYCLE_TIMING_POST:
@@ -46,6 +53,73 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
         super(IntelDevicePluginsAppLifecycleOperator, self).app_lifecycle_actions(
             context, conductor_obj, app_op, app, hook_info
         )
+
+    def _pre_semantic_check(self, app, app_op):
+        LOG.debug(f"Executing pre_semantic_check for {app.name} app")
+
+        dbapi = app_op._dbapi
+        try:
+            nfd_kube_app = dbapi.kube_app_get(app_constants.HELM_APP_NFD)
+            LOG.info("Node Feature Discovery (NFD) Application found - "
+                     f"Version: {nfd_kube_app.app_version} - "
+                     "Status: {nfd_kube_app.status}")
+
+            nfd_installed = nfd_kube_app.status == constants.APP_APPLY_SUCCESS
+
+        except exception.KubeAppNotFound:
+            nfd_installed = False
+
+        if not nfd_installed:
+            if self._is_nfd_required(app_op):
+                raise exception.LifecycleSemanticCheckException(
+                    "Node Feature Discovery (NFD) Application is required. "
+                    "You can bypass this check by setting the "
+                    f"{app_constants.HELM_NFD_REQUIRED_PARAM} parameter to "
+                    "False using overrides.")
+
+            LOG.info("Bypass flag for Node Feature Discovery (NFD) "
+                     "Application found.")
+
+    def _is_nfd_required(self, app_op):
+
+        """Checks the state of the parameter that controls whether the NFD
+        application is required
+
+        :param app_op: app_op
+        :return True if enabled otherwise False
+        """
+        val = True
+
+        try:
+            dbapi_instance = app_op._dbapi
+            app = dbapi_instance.kube_app_get(
+                app_constants.HELM_APP_INTEL_DEVICE_PLUGINS_OPERATOR)
+            db_app_id = dbapi_instance.kube_app_get(app.name).id
+            # user_overrides = self._get_user_overrides(app, dbapi)
+            charts = self._get_charts_enabled(dbapi_instance, db_app_id)
+
+            for chart in charts:
+                # Loading user-overrides
+                user_overrides = chart['user_overrides']
+                if user_overrides and app_constants.HELM_NFD_REQUIRED_PARAM in user_overrides:
+                    if isinstance(user_overrides[app_constants.HELM_NFD_REQUIRED_PARAM], bool):
+                        val = user_overrides[app_constants.HELM_NFD_REQUIRED_PARAM]
+
+                    LOG.error(f"The value of parameter "
+                          f"{app_constants.HELM_NFD_REQUIRED_PARAM} must be "
+                          "true or false.")
+
+        except exception.KubeAppNotFound as e:
+            LOG.error("Failed to access app info "
+                      f"{app_constants.HELM_APP_INTEL_DEVICE_PLUGINS_OPERATOR}: "
+                      f"{e}")
+
+        except exception.HelmOverrideNotFound as e:
+            LOG.error("Failed to access user overrides from chart "
+                      f"{app_constants.HELM_CHART_INTEL_DEVICE_PLUGINS_OPERATOR}: "
+                      f"{e}")
+
+        return val
 
     def add_component_label_in_pods(self, app_op, app):
         """
