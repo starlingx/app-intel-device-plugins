@@ -3,9 +3,6 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-
-app.starlingx.io/component: platform
-
 image:
   repository: docker.io/intel/intel-deviceplugin-operator
   tag: 0.27.1
