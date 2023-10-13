@@ -3,7 +3,62 @@
     check:
       jobs:
         - openstack-tox-linters
+        - k8sapp-intel-device-plugins-operator-tox-py39
+        - k8sapp-intel-device-plugins-operator-tox-pylint
+        - k8sapp-intel-device-plugins-operator-tox-flake8
     gate:
       jobs:
         - openstack-tox-linters
+        - k8sapp-intel-device-plugins-operator-tox-py39
+        - k8sapp-intel-device-plugins-operator-tox-pylint
+        - k8sapp-intel-device-plugins-operator-tox-flake8
 
+- job:
+    name: k8sapp-intel-device-plugins-operator-tox-py39
+    parent: tox-py39
+    description: |
+        Run py39 for intel-device-plugins-operator app
+    nodeset: debian-bullseye
+    required-projects:
+      - starlingx/config
+      - starlingx/fault
+      - starlingx/update
+      - starlingx/utilities
+      - starlingx/root
+    files:
+      - python3-k8sapp-intel-device-plugins-operator/*
+    vars:
+        tox_envlist: py39
+        tox_extra_args: -c python3-k8sapp-intel-device-plugins-operator/k8sapp_intel_device_plugins_operator/tox.ini
+        tox_constraints_file: '{{ ansible_user_dir }}/src/opendev.org/starlingx/root/build-tools/requirements/debian/upper-constraints.txt'
+
+- job:
+    name: k8sapp-intel-device-plugins-operator-tox-pylint
+    parent: tox
+    description: |
+      Run pylint test for k8sapp_intel_device_plugins_operator
+    required-projects:
+      - starlingx/config
+      - starlingx/fault
+      - starlingx/update
+      - starlingx/utilities
+      - starlingx/root
+    nodeset: debian-bullseye
+    files:
+      - python3-k8sapp-intel-device-plugins-operator/*
+    vars:
+      tox_envlist: pylint
+      tox_extra_args: -c python3-k8sapp-intel-device-plugins-operator/k8sapp_intel_device_plugins_operator/tox.ini
+      tox_constraints_file: '{{ ansible_user_dir }}/src/opendev.org/starlingx/root/build-tools/requirements/debian/upper-constraints.txt'
+
+- job:
+    name: k8sapp-intel-device-plugins-operator-tox-flake8
+    parent: tox
+    description: |
+        Run flake8 for intel-device-plugins-operator
+    nodeset: debian-bullseye
+    files:
+      - python3-k8sapp-intel-device-plugins-operator/*
+    vars:
+        tox_envlist: flake8
+        tox_extra_args: -c python3-k8sapp-intel-device-plugins-operator/k8sapp_intel_device_plugins_operator/tox.ini

@@ -1,0 +1,5 @@
+python3-k8sapp-intel-device-plugins-operator (1.0-1) unstable; urgency=medium
+
+  * Initial release.
+
+ --  Md Irshad Sheikh <mdirshad.sheikh@windriver.com> Fri, 30 August 2023 10:57:54 +0000
