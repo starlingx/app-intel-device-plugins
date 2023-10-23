@@ -1,0 +1,27 @@
+From: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
+Date: Wed, 27 Sep 2023 03:55:02 -0500
+Subject: [PATCH] app-intel-device-plugins
+
+Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
+
+---
+ templates/operator.yaml | 3 +
+ 1 file changed, 3 insertion(+)
+diff --git a/templates/operator.yaml b/templates/operator.yaml
+index 558ded6..8ce7e3b 100644
+--- a/templates/operator.yaml
++++ b/templates/operator.yaml
+@@ -420,10 +420,13 @@ spec:
+   selector:
+     matchLabels:
+       control-plane: controller-manager
++  strategy:
++    type: Recreate
+   template:
+     metadata:
+       labels:
+         control-plane: controller-manager
++        app.starlingx.io/component: {{ index .Values "app.starlingx.io/component" }}
+     spec:
+       {{- if .Values.privateRegistry.registrySecret }}
+       imagePullSecrets:
