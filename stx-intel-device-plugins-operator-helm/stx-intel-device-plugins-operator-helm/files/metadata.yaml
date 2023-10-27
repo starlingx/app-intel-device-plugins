@@ -1,6 +1,11 @@
 app_name: @APP_NAME@
 app_version: @APP_VERSION@
 helm_repo: @HELM_REPO@
+maintain_user_overrides: true
+maintain_attributes: true
+
+disabled_charts:
+- intel-device-plugins-qat
 
 upgrades:
   auto_update: true
