@@ -10,3 +10,4 @@ namespace: intel-device-plugins-operator
 resources:
   - base
   - intel-device-plugins-operator
+  - intel-device-plugins-qat

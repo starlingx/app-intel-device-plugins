@@ -1,0 +1,18 @@
+#
+# Copyright (c) 2023 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+namespace: intel-device-plugins-operator
+resources:
+  - helmrelease.yaml
+secretGenerator:
+  - name: qat-static-overrides
+    files:
+      - qat-static-overrides.yaml
+  - name: qat-system-overrides
+    files:
+      - qat-system-overrides.yaml
+generatorOptions:
+  disableNameSuffixHash: true

@@ -1,3 +1,4 @@
 intel-device-plugins-operator-helm
+intel-device-plugins-qat-helm
 python3-k8sapp-intel-device-plugins-operator
 stx-intel-device-plugins-operator-helm

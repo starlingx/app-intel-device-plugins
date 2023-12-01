@@ -1,0 +1,5 @@
+intel-device-plugins-qat-helm (0.26-0) unstable; urgency=medium
+
+  * Initial release.
+
+ --  Md Irshad Sheikh <mdirshad.sheikh@windriver.com> Wed, 14 Oct 2023 10:45:00 +0000

@@ -13,6 +13,9 @@ HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR = 'intel-device-plugins-operator'
 # Chart name
 HELM_CHART_INTEL_DEVICE_PLUGINS_OPERATOR = 'intel-device-plugins-operator'
 
+# Helm: Supported charts:
+HELM_CHART_INTEL_DEVICE_PLUGINS_QAT = 'intel-device-plugins-qat'
+
 # Label
 HELM_COMPONENT_LABEL_INTEL_DEVICE_PLUGINS_OPERATOR = 'app.starlingx.io/component'
 HELM_COMPONENT_SUPPORTED_LABELS = ('platform', 'application')
