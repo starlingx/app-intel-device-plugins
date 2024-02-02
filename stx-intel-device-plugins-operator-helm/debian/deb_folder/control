@@ -6,6 +6,7 @@ Build-Depends: debhelper-compat (= 13),
  helm,
  python3-k8sapp-intel-device-plugins-operator,
  python3-k8sapp-intel-device-plugins-operator-wheels,
+ intel-device-plugins-dsa-helm,
  intel-device-plugins-qat-helm,
  intel-device-plugins-operator-helm,
  build-info

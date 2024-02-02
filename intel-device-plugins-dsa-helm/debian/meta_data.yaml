@@ -1,0 +1,14 @@
+---
+debname: intel-device-plugins-dsa-helm
+debver: 0.29-0
+dl_path:
+  name: intel-device-plugins-dsa-v0.29.0.tgz
+  url: https://github.com/intel/helm-charts/releases/download/intel-device-plugins-dsa-0.29.0/intel-device-plugins-dsa-0.29.0.tgz
+  sha256sum: cb653afb09f1830d211857846ee7d20a6b9f909174d2d64ebcb8f481c62f5609
+src_files:
+  - intel-device-plugins-dsa-helm/files/Makefile
+revision:
+  dist: $STX_DIST
+  GITREVCOUNT:
+    SRC_DIR: ${MY_REPO}/stx/app-intel-device-plugins/intel-device-plugins-dsa-helm
+    BASE_SRCREV: 99a5c80d3cd9d07b695ed57fbd29c72f1844f66a

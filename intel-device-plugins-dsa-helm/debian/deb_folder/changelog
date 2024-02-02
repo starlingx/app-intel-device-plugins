@@ -1,0 +1,5 @@
+intel-device-plugins-dsa-helm (0.29-0) unstable; urgency=medium
+
+  * Initial release.
+
+ --  Alyson Deives Pereira <alyson.deivespereira@windriver.com>  Wed, 31 Jan 2024 10:45:00 +0000

@@ -1,0 +1,18 @@
+#
+# Copyright (c) 2024 Wind River Systems, Inc.
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+namespace: intel-device-plugins-operator
+resources:
+  - helmrelease.yaml
+secretGenerator:
+  - name: dsa-static-overrides
+    files:
+      - dsa-static-overrides.yaml
+  - name: dsa-system-overrides
+    files:
+      - dsa-system-overrides.yaml
+generatorOptions:
+  disableNameSuffixHash: true

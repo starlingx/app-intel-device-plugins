@@ -5,6 +5,7 @@ maintain_user_overrides: true
 maintain_attributes: true
 
 disabled_charts:
+- intel-device-plugins-dsa
 - intel-device-plugins-qat
 
 upgrades:

@@ -9,5 +9,6 @@ kind: Kustomization
 namespace: intel-device-plugins-operator
 resources:
   - base
+  - intel-device-plugins-dsa
   - intel-device-plugins-operator
   - intel-device-plugins-qat
