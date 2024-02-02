@@ -46,8 +46,6 @@
       - starlingx/utilities
       - starlingx/root
     nodeset: debian-bullseye
-    files:
-      - python3-k8sapp-intel-device-plugins-operator/*
     vars:
       tox_envlist: metadata
       tox_extra_args: -c python3-k8sapp-intel-device-plugins-operator/k8sapp_intel_device_plugins_operator/tox.ini
