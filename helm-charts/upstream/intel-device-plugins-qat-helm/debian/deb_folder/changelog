@@ -1,0 +1,5 @@
+intel-device-plugins-qat-helm (0.29-2) unstable; urgency=medium
+
+  * Initial release.
+
+ --  Sirin Shaikh <sirin.shaikh@windriver.com> Mon, 13 May 2024 10:45:00 +0000

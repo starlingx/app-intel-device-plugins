@@ -1,0 +1,5 @@
+intel-device-plugins-dsa-helm (0.29-1) unstable; urgency=medium
+
+  * Initial release.
+
+ --  Sirin Shaikh <sirin.shaikh@windriver.com>  Mon, 13 May 2024 03:50:00 +0000
