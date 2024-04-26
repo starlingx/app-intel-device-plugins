@@ -8,7 +8,7 @@ app.starlingx.io/component: platform
 
 image:
   repository: docker.io/intel/intel-deviceplugin-operator
-  tag: 0.27.1
+  tag: 0.29.0
 
 images:
-  rbac: gcr.io/kubebuilder/kube-rbac-proxy:v0.14.1
+  rbac: gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0

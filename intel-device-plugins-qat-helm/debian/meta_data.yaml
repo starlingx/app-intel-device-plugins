@@ -1,10 +1,10 @@
 ---
 debname: intel-device-plugins-qat-helm
-debver: 0.26-0
+debver: 0.29-0
 dl_path:
-  name: intel-device-plugins-qat-v0.26.0.tgz
-  url: https://github.com/intel/helm-charts/releases/download/intel-device-plugins-qat-0.26.0/intel-device-plugins-qat-0.26.0.tgz
-  sha256sum: 171794f8a8f6f409a932ad407d3e6df7113d6839e41f220dcdf00c18f5dc63d0
+  name: intel-device-plugins-qat-v0.29.0.tgz
+  url: https://github.com/intel/helm-charts/releases/download/intel-device-plugins-qat-0.29.0/intel-device-plugins-qat-0.29.0.tgz
+  sha256sum: 67cef9ad1c093f87645e5227acf251d0d3800ac701f3a6470012166eb91d887a
 src_files:
   - intel-device-plugins-qat-helm/files/Makefile
 revision:
