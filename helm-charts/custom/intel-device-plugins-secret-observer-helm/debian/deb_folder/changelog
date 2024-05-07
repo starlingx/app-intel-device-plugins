@@ -1,0 +1,5 @@
+intel-device-plugins-secret-observer-helm (0.1-1) unstable; urgency=medium
+
+  * Initial release.
+
+ --  Sabyasachi Nayak <Sabyasachi.Nayak@windriver.com>  Tue, 23 Apr 2024 20:07:42 +0000

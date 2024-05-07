@@ -1,1 +1,3 @@
-0001-intel-device-plugins-operator-add-label-app.starlingx.io-component.patch
+0001-Certificate-management-of-intel-plugins.patch
+0002-trim-deployment-manager-name-to-63-characters.patch
+0003-intel-device-plugins-operator-add-label-app.starlingx.io-component.patch

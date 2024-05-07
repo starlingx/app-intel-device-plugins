@@ -9,6 +9,7 @@ Build-Depends: debhelper-compat (= 13),
  intel-device-plugins-dsa-helm,
  intel-device-plugins-qat-helm,
  intel-device-plugins-operator-helm,
+ intel-device-plugins-secret-observer-helm,
  build-info
 Standards-Version: 4.5.1
 Homepage: https://www.starlingx.io

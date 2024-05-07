@@ -1,0 +1,39 @@
+From cafc8d176180ab5b0207c2dfcfa47cc26c7ab3ff Mon Sep 17 00:00:00 2001
+From: Sabyasachi Nayak <sabyasachi.nayak@windriver.com>
+Date: Mon, 6 May 2024 21:47:09 -0400
+Subject: [PATCH] Certificate management of intel plugins
+
+Signed-off-by: Sabyasachi Nayak <sabyasachi.nayak@windriver.com>
+---
+ templates/operator.yaml | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/templates/operator.yaml b/templates/operator.yaml
+index 205ddbd..6016263 100644
+--- a/templates/operator.yaml
++++ b/templates/operator.yaml
+@@ -501,18 +501,10 @@ spec:
+   - inteldeviceplugins-webhook-service.{{ .Release.Namespace }}.svc
+   - inteldeviceplugins-webhook-service.{{ .Release.Namespace }}.svc.cluster.local
+   issuerRef:
+-    kind: Issuer
+-    name: inteldeviceplugins-selfsigned-issuer
++    kind: ClusterIssuer
++    name: system-local-ca
+   secretName: webhook-server-cert
+ ---
+-apiVersion: cert-manager.io/v1
+-kind: Issuer
+-metadata:
+-  name: inteldeviceplugins-selfsigned-issuer
+-  namespace: {{ .Release.Namespace | quote }}
+-spec:
+-  selfSigned: {}
+----
+ apiVersion: admissionregistration.k8s.io/v1
+ kind: MutatingWebhookConfiguration
+ metadata:
+-- 
+2.25.1
+
+

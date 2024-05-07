@@ -1,3 +1,9 @@
+intel-device-plugins-operator-helm (0.29-3) unstable; urgency=medium
+
+  * Update for certificate management.
+
+ -- Sabyasachi Nayak <sabyasachi.nayak@windriver.com> Mon, 21 May 2024 11:30:00 +0000
+
 intel-device-plugins-operator-helm (0.29-1) unstable; urgency=medium
 
   * Initial release.
