@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2023 Wind River Systems, Inc.
+# Copyright (c) 2023-2024 Wind River Systems, Inc.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -8,7 +8,7 @@ app.starlingx.io/component: platform
 
 image:
   repository: docker.io/intel/intel-deviceplugin-operator
-  tag: 0.29.0
+  tag: 0.30.0
 
 images:
-  rbac: gcr.io/kubebuilder/kube-rbac-proxy:v0.15.0
+  rbac: gcr.io/kubebuilder/kube-rbac-proxy:v0.16.0

@@ -5,7 +5,7 @@ on Kubernetes clusters.
 
 ## Source
 Charts are based on
-<https://github.com/intel/helm-charts/releases/tag/intel-device-plugins-operator-0.29.0>.
+<https://github.com/intel/helm-charts/releases/tag/intel-device-plugins-operator-0.30.0>.
 
 ## Installation
 Installation of helm-chart is done automatically from the intel-device-plugins-operator-helm package.

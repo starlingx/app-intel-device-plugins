@@ -1,10 +1,10 @@
 ---
 debname: intel-device-plugins-operator-helm
-debver: 0.29-3
+debver: 0.30-3
 dl_path:
-  name: intel-device-plugins-operator-v0.29.0.tgz
-  url: https://github.com/intel/helm-charts/releases/download/intel-device-plugins-operator-0.29.0/intel-device-plugins-operator-0.29.0.tgz
-  sha256sum: d2220483339067b5b34955c51118e5ed11ac981c041ec60f0681be1b6bd1f9c5
+  name: intel-device-plugins-operator-v0.30.0.tgz
+  url: https://github.com/intel/helm-charts/releases/download/intel-device-plugins-operator-0.30.0/intel-device-plugins-operator-0.30.0.tgz
+  sha256sum: d48ed4e26c04d7c95c3cc6b33eafc05e764d5aceb222b92738e955b2c29c314d
 src_files:
   - intel-device-plugins-operator-helm/files/Makefile
 revision:

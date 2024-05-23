@@ -1,23 +1,18 @@
+From a25a2155ec3b8a455fe99ef65071e3587bfe0352 Mon Sep 17 00:00:00 2001
 From: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
-Date: Wed, 27 Sep 2023 03:55:02 -0500
+Date: Tue, 28 May 2024 05:04:59 -0400
 Subject: [PATCH] app-intel-device-plugins
 
 Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
-
 ---
- templates/operator.yaml | 3 +
- 1 file changed, 3 insertion(+)
+ templates/operator.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
 diff --git a/templates/operator.yaml b/templates/operator.yaml
-index 558ded6..8ce7e3b 100644
+index 3d01676..ca410ef 100644
 --- a/templates/operator.yaml
 +++ b/templates/operator.yaml
-@@ -420,10 +420,13 @@ spec:
-   selector:
-     matchLabels:
-       control-plane: controller-manager
-+  strategy:
-+    type: Recreate
-   template:
+@@ -424,6 +424,7 @@ spec:
      metadata:
        labels:
          control-plane: controller-manager
@@ -25,3 +20,5 @@ index 558ded6..8ce7e3b 100644
      spec:
        {{- if .Values.privateRegistry.registrySecret }}
        imagePullSecrets:
+--
+2.25.1
