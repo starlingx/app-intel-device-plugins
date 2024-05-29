@@ -19,6 +19,8 @@ spec:
       sourceRef:
         kind: HelmRepository
         name: stx-platform
+  dependsOn:
+    - name: intel-device-plugins-operator
   interval: 1m
   timeout: 30m
   test:
