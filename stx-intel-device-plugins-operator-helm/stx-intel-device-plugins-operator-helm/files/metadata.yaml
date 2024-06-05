@@ -6,6 +6,7 @@ maintain_attributes: true
 
 disabled_charts:
 - intel-device-plugins-dsa
+- intel-device-plugins-gpu
 - intel-device-plugins-qat
 
 upgrades:

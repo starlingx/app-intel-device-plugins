@@ -1,0 +1,5 @@
+intel-device-plugins-gpu-helm (0.30-0) unstable; urgency=medium
+
+  * Initial release.
+
+ -- Md Irshad Sheikh <mdirshad.sheikh@windriver.com>  Tue, 4 June 2024 05:48:16 -0400
