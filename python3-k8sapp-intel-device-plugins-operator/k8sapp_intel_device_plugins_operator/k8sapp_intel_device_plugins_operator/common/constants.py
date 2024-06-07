@@ -15,6 +15,7 @@ HELM_CHART_INTEL_DEVICE_PLUGINS_OPERATOR = 'intel-device-plugins-operator'
 
 # Helm: Supported charts:
 HELM_CHART_INTEL_DEVICE_PLUGINS_DSA = 'intel-device-plugins-dsa'
+HELM_CHART_INTEL_DEVICE_PLUGINS_GPU = 'intel-device-plugins-gpu'
 HELM_CHART_INTEL_DEVICE_PLUGINS_QAT = 'intel-device-plugins-qat'
 HELM_CHART_SECRET_OBSERVER = 'secret-observer'
 HELM_CHART_SECRET_OBSERVER_RELEASE = 'intel-device-plugins-secret-observer'
