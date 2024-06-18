@@ -72,13 +72,7 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
         if not nfd_installed:
             if self._is_nfd_required(app_op):
                 raise exception.LifecycleSemanticCheckException(
-                    "Node Feature Discovery (NFD) Application is required. "
-                    "You can bypass this check by setting the "
-                    f"{app_constants.HELM_NFD_REQUIRED_PARAM} parameter to "
-                    "False using overrides.")
-
-            LOG.info("Bypass flag for Node Feature Discovery (NFD) "
-                     "Application found.")
+                    "Node Feature Discovery (NFD) Application is required.")
 
     def _is_nfd_required(self, app_op):
 
