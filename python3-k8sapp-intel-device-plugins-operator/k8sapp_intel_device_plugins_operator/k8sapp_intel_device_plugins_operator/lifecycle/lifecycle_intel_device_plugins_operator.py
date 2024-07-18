@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2023 Wind River Systems, Inc.
+# Copyright (c) 2023-2024 Wind River Systems, Inc.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -89,19 +89,23 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
             app = dbapi_instance.kube_app_get(
                 app_constants.HELM_APP_INTEL_DEVICE_PLUGINS_OPERATOR)
             db_app_id = dbapi_instance.kube_app_get(app.name).id
-            # user_overrides = self._get_user_overrides(app, dbapi)
             charts = self._get_charts_enabled(dbapi_instance, db_app_id)
 
             for chart in charts:
                 # Loading user-overrides
                 user_overrides = chart['user_overrides']
-                if user_overrides and app_constants.HELM_NFD_REQUIRED_PARAM in user_overrides:
-                    if isinstance(user_overrides[app_constants.HELM_NFD_REQUIRED_PARAM], bool):
-                        val = user_overrides[app_constants.HELM_NFD_REQUIRED_PARAM]
-
-                    LOG.error(f"The value of parameter "
-                          f"{app_constants.HELM_NFD_REQUIRED_PARAM} must be "
-                          "true or false.")
+                if user_overrides:
+                    dict_chart_overrides = yaml.safe_load(user_overrides)
+                    value = dict_chart_overrides.get(app_constants.HELM_NFD_REQUIRED_PARAM)
+                    if isinstance(value, bool):
+                        if not value:
+                            raise exception.LifecycleSemanticCheckException(
+                                "Node Feature Discovery (NFD) Application is required and "
+                                f"{app_constants.HELM_NFD_REQUIRED_PARAM} must be True.")
+                    else:
+                        LOG.error(f"The value of parameter "
+                            f"{app_constants.HELM_NFD_REQUIRED_PARAM} must be "
+                            "true or false.")
 
         except exception.KubeAppNotFound as e:
             LOG.error("Failed to access app info "
