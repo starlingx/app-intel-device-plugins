@@ -1,1 +1,2 @@
 0001-Enable-custom-DSA-configuration-via-helm-overrides.patch
+0002-dsa-device-plugin-Add-driver_name-attribute-config.patch
