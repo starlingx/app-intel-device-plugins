@@ -1,5 +1,13 @@
 #
-# Copyright (c) 2024 Wind River Systems, Inc.
+# Copyright (c) 2024-2025 Wind River Systems, Inc.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
+
+image:
+  repository: "docker.io/starlingx/intel-dsa-plugin"
+  tag: "stx.11.0-v0.32.1-1"
+
+initImage:
+  repository: "docker.io/starlingx/intel-idxd-config-initcontainer"
+  tag: "stx.11.0-v0.32.1-1"
