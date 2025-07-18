@@ -1,7 +1,7 @@
-From a25a2155ec3b8a455fe99ef65071e3587bfe0352 Mon Sep 17 00:00:00 2001
+From 845c60db936428a065cbef5ec32b5389816efc33 Mon Sep 17 00:00:00 2001
 From: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
-Date: Tue, 28 May 2024 05:04:59 -0400
-Subject: [PATCH] app-intel-device-plugins
+Date: Tue, 24 Jun 2025 05:13:06 -0400
+Subject: [PATCH] intel device plugins operator add label app.starlingx.io component
 
 Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
 ---
@@ -9,10 +9,10 @@ Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
  1 file changed, 1 insertion(+)
 
 diff --git a/templates/operator.yaml b/templates/operator.yaml
-index 3d01676..ca410ef 100644
+index b4b9467..d48443e 100644
 --- a/templates/operator.yaml
 +++ b/templates/operator.yaml
-@@ -424,6 +424,7 @@ spec:
+@@ -299,6 +299,7 @@ spec:
      metadata:
        labels:
          control-plane: controller-manager
@@ -20,5 +20,6 @@ index 3d01676..ca410ef 100644
      spec:
        {{- if .Values.privateRegistry.registrySecret }}
        imagePullSecrets:
---
-2.25.1
+-- 
+2.34.1
+

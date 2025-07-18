@@ -1,6 +1,7 @@
+From 1acad9391a335aab200cbb2ac798b6e1ebabad38 Mon Sep 17 00:00:00 2001
 From: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
-Date: Mon, 22 April 2024 03:55:02 -0500
-Subject: [PATCH] app-intel-device-plugins
+Date: Wed, 23 Jul 2025 07:58:49 -0400
+Subject: [PATCH] remove qat init container
 
 This patch consists of removing the qat initcontainer because
 whatever configuration is provided by qat initcontainer, these
@@ -8,12 +9,12 @@ configuration has already been added in sysinv code with extended
 functionality.
 
 Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
-
 ---
- templates/qat.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ templates/qat.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
 diff --git a/templates/qat.yaml b/templates/qat.yaml
-index e69966b..c78ffab 100644
+index b569f3d..2862d06 100644
 --- a/templates/qat.yaml
 +++ b/templates/qat.yaml
 @@ -10,7 +10,6 @@ metadata:
@@ -24,3 +25,6 @@ index e69966b..c78ffab 100644
    dpdkDriver: {{ .Values.dpdkDriver }}
    kernelVfDrivers:
      {{- range .Values.kernelVfDrivers }}
+-- 
+2.34.1
+
