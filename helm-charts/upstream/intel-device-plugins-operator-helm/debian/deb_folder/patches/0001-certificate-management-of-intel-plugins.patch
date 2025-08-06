@@ -1,7 +1,7 @@
-From ca9abbc6ffc221b2a0a424868d46015beea9da92 Mon Sep 17 00:00:00 2001
+From f653a4e223330f2cadc4ccceb104bdceaff815c7 Mon Sep 17 00:00:00 2001
 From: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
-Date: Tue, 28 May 2024 03:25:51 -0400
-Subject: [PATCH] Certificate management of intel plugins
+Date: Tue, 24 Jun 2025 05:04:09 -0400
+Subject: [PATCH] certificate management of intel plugins
 
 Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
 ---
@@ -9,10 +9,10 @@ Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
  1 file changed, 2 insertions(+), 10 deletions(-)
 
 diff --git a/templates/operator.yaml b/templates/operator.yaml
-index 5846dc1..3d01676 100644
+index 0dfb3f8..e8fdc46 100644
 --- a/templates/operator.yaml
 +++ b/templates/operator.yaml
-@@ -503,18 +503,10 @@ spec:
+@@ -383,18 +383,10 @@ spec:
    - inteldeviceplugins-webhook-service.{{ .Release.Namespace }}.svc
    - inteldeviceplugins-webhook-service.{{ .Release.Namespace }}.svc.cluster.local
    issuerRef:
@@ -33,5 +33,5 @@ index 5846dc1..3d01676 100644
  apiVersion: admissionregistration.k8s.io/v1
  kind: MutatingWebhookConfiguration
  metadata:
---
-2.25.1
+-- 
+2.34.1

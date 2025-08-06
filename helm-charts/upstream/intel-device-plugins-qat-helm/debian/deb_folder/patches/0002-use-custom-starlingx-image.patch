@@ -1,0 +1,46 @@
+From 5da39f695ceb80a2aab60e747382c8c4c2319d5e Mon Sep 17 00:00:00 2001
+From: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
+Date: Wed, 23 Jul 2025 08:03:26 -0400
+Subject: [PATCH] use custom starlingx image
+
+Signed-off-by: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
+---
+ templates/qat.yaml | 2 +-
+ values.yaml        | 8 ++------
+ 2 files changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/templates/qat.yaml b/templates/qat.yaml
+index 2862d06..b2b5795 100644
+--- a/templates/qat.yaml
++++ b/templates/qat.yaml
+@@ -9,7 +9,7 @@ metadata:
+   name: {{ .Values.name }}
+   annotations: {{ toYaml .Values.annotations | nindent 4 }}
+ spec:
+-  image: "{{ .Values.image.hub }}/intel-qat-plugin:{{ .Values.image.tag | default .Chart.AppVersion }}"
++  image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+   dpdkDriver: {{ .Values.dpdkDriver }}
+   kernelVfDrivers:
+     {{- range .Values.kernelVfDrivers }}
+diff --git a/values.yaml b/values.yaml
+index 98ca374..3814cae 100644
+--- a/values.yaml
++++ b/values.yaml
+@@ -1,12 +1,8 @@
+ name: qatdeviceplugin-sample
+ 
+ image:
+-  hub: intel
+-  tag: ""
+-
+-initImage:
+-  hub: intel
+-  tag: ""
++  repository: docker.io/starlingx/intel-qat-plugin
++  tag: stx.11.0-v0.32.1-1
+ 
+ dpdkDriver: vfio-pci
+ kernelVfDrivers:
+-- 
+2.34.1
+

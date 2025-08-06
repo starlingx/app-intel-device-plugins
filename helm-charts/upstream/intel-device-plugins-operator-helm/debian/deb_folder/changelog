@@ -1,3 +1,9 @@
+intel-device-plugins-operator-helm (0.32-5) unstable; urgency=medium
+
+  * New upstream release.
+
+ -- Md Irshad Sheikh <mdirshad.sheikh@windriver.com>  Tue, 05 Aug 2025 12:00:04 -0400
+
 intel-device-plugins-operator-helm (0.30-3) unstable; urgency=medium
 
   * New upstream release.
