@@ -19,3 +19,6 @@ dependent_apps:
   - name: node-feature-discovery
     version: 25\.09-\d+
     action: apply
+
+behavior:
+  platform_managed_app: yes
