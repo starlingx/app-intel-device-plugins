@@ -56,6 +56,7 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
                     lifecycle_utils.create_local_registry_secrets(app_op, app, hook_info)
                     lifecycle_utils.add_pod_security_admission_controller_labels(
                         app_op, app, hook_info)
+                    self.post_apply(app)
                     return self._update_component_label(app_op, app)
             elif hook_info.operation == constants.APP_REMOVE_OP and \
                     hook_info.relative_timing == LifecycleConstants.APP_LIFECYCLE_TIMING_POST:
@@ -272,3 +273,53 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
                              stderr={d_stderr}, cmd={delete_cmd}")
         except Exception as ex:
             LOG.error("Failed to delete the crds" f"{ex}")
+
+    def post_apply(self, app):
+        """post apply actions to set the cpu request to 0
+
+        :param app: AppOperator.Application object
+        """
+        LOG.info(f"Running {app.name} post apply to {app.version} version")
+        patch = '[{"op":"replace",' \
+                '"path":"/spec/template/spec/containers/0/resources/requests/cpu",' \
+                '"value":"0"}]'
+
+        try:
+            # Get all daemonsets in the intel-device-plugins-operator namespace
+            cmd = [
+                "kubectl",
+                "--kubeconfig",
+                kubernetes.KUBERNETES_ADMIN_CONF,
+                "-n", app_constants.HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR,
+                "get",
+                "daemonset",
+                "-o", "name",
+                "--request-timeout=30s"
+            ]
+            stdout, stderr = cutils.trycmd(*cmd)
+            if stderr and not stdout:
+                LOG.error(f"Failed to list daemonsets: {stderr}")
+                return
+
+            daemonsets = stdout.splitlines()
+            if not daemonsets:
+                LOG.warning("No daemonsets found in "
+                            f"{app_constants.HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR} namespace")
+                return
+            # Loop through each daemonset and patch cpu request
+            for ds in daemonsets:
+                patch_cmd = [
+                    "kubectl",
+                    "--kubeconfig",
+                    kubernetes.KUBERNETES_ADMIN_CONF,
+                    "-n", app_constants.HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR,
+                    "patch",
+                    ds,
+                    "--type=json",
+                    f"-p={patch}",
+                    "--request-timeout=30s"
+                ]
+                p_stdout, p_stderr = cutils.trycmd(*patch_cmd)
+                LOG.info(f"{app.name} app: patched {ds}, stdout={p_stdout}, stderr={p_stderr}")
+        except Exception as ex:
+            LOG.error(f"Failed to apply the cpu request: {ex}")
