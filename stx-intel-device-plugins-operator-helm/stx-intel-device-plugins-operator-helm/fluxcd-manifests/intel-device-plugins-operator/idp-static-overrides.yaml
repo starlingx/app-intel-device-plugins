@@ -9,3 +9,7 @@ app.starlingx.io/component: platform
 image:
   repository: docker.io/starlingx/intel-deviceplugin-operator
   tag: stx.11.0-v0.32.1-2
+
+resources:
+  requests:
+    cpu: 0
