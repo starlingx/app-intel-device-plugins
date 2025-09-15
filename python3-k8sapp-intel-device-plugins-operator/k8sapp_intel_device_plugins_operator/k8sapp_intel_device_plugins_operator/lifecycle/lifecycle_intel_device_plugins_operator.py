@@ -281,8 +281,8 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
         """
         LOG.info(f"Running {app.name} post apply to {app.version} version")
         patch = '[{"op":"replace",' \
-                '"path":"/spec/template/spec/containers/0/resources/requests/cpu",' \
-                '"value":"0"}]'
+                '"path":"/spec/template/spec/containers/0/resources/requests",' \
+                '"value":{"cpu":"0m","memory":"0Mi"}}]'
 
         try:
             # Get all daemonsets in the intel-device-plugins-operator namespace
