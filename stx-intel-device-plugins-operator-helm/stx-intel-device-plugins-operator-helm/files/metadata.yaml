@@ -17,7 +17,7 @@ supported_k8s_version:
 
 dependent_apps:
   - name: node-feature-discovery
-    version: 25\.09-\d+
+    version: \d+\.\d+-\d+
     action: apply
 
 behavior:
