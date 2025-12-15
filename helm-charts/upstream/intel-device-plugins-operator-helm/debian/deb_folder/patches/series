@@ -1,5 +1,1 @@
-0001-certificate-management-of-intel-plugins.patch
-0002-trim-deployment-manager-name-to-63-characters.patch
-0003-intel-device-plugins-operator-add-label-app.starlingx.io-component.patch
-0004-pass-secret-to-operator.patch
-0005-use-custom-starlingx-image.patch
+0001-update-operator-cert-deployment-label-secret-image-p.patch

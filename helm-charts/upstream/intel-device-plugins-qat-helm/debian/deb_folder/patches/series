@@ -1,2 +1,1 @@
-0001-remove-qat-init-container.patch
-0002-use-custom-starlingx-image.patch
+0001-update-qat-init-container-image-patches.patch

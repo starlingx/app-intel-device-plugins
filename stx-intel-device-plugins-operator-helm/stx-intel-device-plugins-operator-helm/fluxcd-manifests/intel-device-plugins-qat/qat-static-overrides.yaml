@@ -5,5 +5,5 @@
 #
 
 image:
-  repository: docker.io/starlingx/intel-qat-plugin
-  tag: stx.11.0-v0.32.1-1
+  repository: docker.io/intel/intel-qat-plugin
+  tag: 0.34.1

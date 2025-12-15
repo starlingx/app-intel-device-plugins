@@ -5,9 +5,9 @@
 #
 
 image:
-  repository: "docker.io/starlingx/intel-dsa-plugin"
-  tag: "stx.11.0-v0.32.1-1"
+  repository: "docker.io/intel/intel-dsa-plugin"
+  tag: "0.34.1"
 
 initImage:
-  repository: "docker.io/starlingx/intel-idxd-config-initcontainer"
-  tag: "stx.11.0-v0.32.1-1"
+  repository: "docker.io/intel/intel-idxd-config-initcontainer"
+  tag: "0.34.1"

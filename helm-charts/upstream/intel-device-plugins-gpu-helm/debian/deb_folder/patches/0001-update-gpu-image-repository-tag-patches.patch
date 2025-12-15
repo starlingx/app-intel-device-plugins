@@ -1,7 +1,7 @@
-From e045eedbfad6d97473965eb418f7e9b77cce6fe5 Mon Sep 17 00:00:00 2001
-From: Md Irshad Sheikh <mdirshad.sheikh@windriver.com>
-Date: Wed, 23 Jul 2025 08:19:39 -0400
-Subject: [PATCH] use custom starlingx image
+From 02db80e1aa93a46f8de73cabaf16836939ecaab8 Mon Sep 17 00:00:00 2001
+From: gdinizcr <gabriel.DinizCremel@windriver.com>
+Date: Mon, 15 Dec 2025 07:52:06 -0300
+Subject: [PATCH] update-gpu-image-repository-tag-patches
 
 ---
  templates/gpu.yaml | 4 ++--
@@ -9,7 +9,7 @@ Subject: [PATCH] use custom starlingx image
  2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/templates/gpu.yaml b/templates/gpu.yaml
-index 9e400c2..b11cc59 100644
+index e803f7c..75083d4 100644
 --- a/templates/gpu.yaml
 +++ b/templates/gpu.yaml
 @@ -9,9 +9,9 @@ metadata:
@@ -25,27 +25,28 @@ index 9e400c2..b11cc59 100644
    logLevel:  {{ .Values.logLevel }}
    sharedDevNum: {{ .Values.sharedDevNum }}
 diff --git a/values.yaml b/values.yaml
-index 6cb5005..a09d9ce 100644
+index cae5c43..e487304 100644
 --- a/values.yaml
 +++ b/values.yaml
-@@ -1,13 +1,13 @@
+@@ -1,14 +1,14 @@
  name: gpudeviceplugin-sample
  
  image:
 -  hub: intel
 -  tag: ""
-+  repository: docker.io/starlingx/intel-gpu-plugin
-+  tag: stx.11.0-v0.32.1-1
++  tag: 0.34.1
  
++  repository: docker.io/intel/intel-gpu-plugin
  initImage:
    enable: false
 -  hub: intel
 -  tag: ""
-+  repository: docker.io/starlingx/intel-gpu-initcontainer
-+  tag: stx.11.0-v0.32.1-1
++  tag: 0.34.1
  
++  repository: docker.io/intel/intel-gpu-initcontainer
  sharedDevNum: 1
  logLevel: 2
+ enableMonitoring: true
 -- 
 2.34.1
 

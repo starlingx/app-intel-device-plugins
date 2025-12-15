@@ -1,8 +1,0 @@
-BUILDER=script
-LABEL=intel-gpu-initcontainer
-SOURCE_REPO=https://github.com/intel/intel-device-plugins-for-kubernetes.git
-SOURCE_REF=v0.32.1
-SOURCE_PATCHES="../files/0001-operator-add-possibility-to-use-a-secret-for-plugin.patch"
-COMMAND=bash
-SCRIPT=build-intel-device-plugins-image.sh
-ARGS=intel_gpu_init
