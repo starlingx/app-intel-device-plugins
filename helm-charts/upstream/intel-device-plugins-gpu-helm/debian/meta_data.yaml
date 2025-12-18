@@ -1,10 +1,10 @@
 ---
 debname: intel-device-plugins-gpu-helm
-debver: 0.32-1
+debver: 0.34-1
 dl_path:
-  name: intel-device-plugins-gpu-v0.32.1.tgz
-  url: https://github.com/intel/helm-charts/releases/download/intel-device-plugins-gpu-0.32.1/intel-device-plugins-gpu-0.32.1.tgz
-  sha256sum: 405cf197e80c5ddbd0570eb5a6b0acd6e7338ef930594403839fa5c5e9eeaec0
+  name: intel-device-plugins-gpu-v0.34.1.tgz
+  url: https://github.com/intel/helm-charts/releases/download/intel-device-plugins-gpu-0.34.1/intel-device-plugins-gpu-0.34.1.tgz
+  sha256sum: cc7738a3bef893482e8af93910efd0a10e3c188c0d2423feb0c7ed53ec20fadb
 src_files:
   - intel-device-plugins-gpu-helm/files/Makefile
 revision:

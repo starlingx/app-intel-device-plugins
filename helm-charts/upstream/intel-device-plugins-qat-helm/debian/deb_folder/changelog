@@ -1,3 +1,9 @@
+intel-device-plugins-qat-helm (0.34-1) unstable; urgency=medium
+
+  * New upstream release 0.34-1
+
+ -- gdinizcr <gabriel.DinizCremel@windriver.com>  Mon, 15 Dec 2025 10:52:10 +0000
+
 intel-device-plugins-qat-helm (0.32-2) unstable; urgency=medium
 
   * New upstream release.
