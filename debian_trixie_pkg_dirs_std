@@ -1,0 +1,7 @@
+helm-charts/upstream/intel-device-plugins-operator-helm
+helm-charts/upstream/intel-device-plugins-dsa-helm
+helm-charts/upstream/intel-device-plugins-gpu-helm
+helm-charts/upstream/intel-device-plugins-qat-helm
+helm-charts/custom/intel-device-plugins-secret-observer-helm
+python3-k8sapp-intel-device-plugins-operator
+stx-intel-device-plugins-operator-helm
