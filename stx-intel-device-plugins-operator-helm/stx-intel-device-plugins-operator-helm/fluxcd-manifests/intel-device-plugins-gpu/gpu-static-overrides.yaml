@@ -1,5 +1,13 @@
 #
-# Copyright (c) 2024 Wind River Systems, Inc.
+# Copyright (c) 2024-2025 Wind River Systems, Inc.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
+
+image:
+  repository: docker.io/intel/intel-gpu-plugin
+  tag: 0.34.1
+
+initImage:
+  repository: docker.io/intel/intel-gpu-initcontainer
+  tag: 0.34.1

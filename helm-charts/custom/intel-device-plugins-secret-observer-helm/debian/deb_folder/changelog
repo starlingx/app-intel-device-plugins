@@ -1,3 +1,15 @@
+intel-device-plugins-secret-observer-helm (0.3-1) unstable; urgency=medium
+
+  * New upstream release 0.3-1
+
+ -- gdinizcr <gabriel.DinizCremel@windriver.com>  Mon, 15 Dec 2025 10:52:10 +0000
+
+intel-device-plugins-secret-observer-helm (0.2-1) unstable; urgency=medium
+
+  * Upgrade version
+
+ -- Rakesh Boya <Boya.Rakesh@windriver.com>  Mon, 8 Sep 2025 20:07:42 +0000
+
 intel-device-plugins-secret-observer-helm (0.1-1) unstable; urgency=medium
 
   * Initial release.

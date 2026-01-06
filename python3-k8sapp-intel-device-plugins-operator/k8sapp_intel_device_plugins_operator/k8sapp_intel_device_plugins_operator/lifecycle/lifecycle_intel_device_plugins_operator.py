@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2023-2024 Wind River Systems, Inc.
+# Copyright (c) 2023-2025 Wind River Systems, Inc.
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -12,6 +12,8 @@ from k8sapp_intel_device_plugins_operator.common import constants as app_constan
 from oslo_log import log as logging
 from sysinv.common import constants
 from sysinv.common import exception
+from sysinv.common import kubernetes
+from sysinv.common import utils as cutils
 from sysinv.helm import lifecycle_base as base
 from sysinv.helm import lifecycle_utils
 from sysinv.helm.lifecycle_constants import LifecycleConstants
@@ -40,12 +42,21 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
                 and hook_info.relative_timing == LifecycleConstants.APP_LIFECYCLE_TIMING_PRE):
             return self._pre_semantic_check(app, app_op)
 
+        # Update Request
+        if (hook_info.lifecycle_type ==
+                LifecycleConstants.APP_LIFECYCLE_TYPE_RESOURCE
+                and hook_info.operation == constants.APP_UPDATE_OP
+                and hook_info.relative_timing ==
+                LifecycleConstants.APP_LIFECYCLE_TIMING_PRE):
+            return self._pre_update(app)
+
         if hook_info.lifecycle_type == LifecycleConstants.APP_LIFECYCLE_TYPE_FLUXCD_REQUEST:
             if hook_info.operation == constants.APP_APPLY_OP:
                 if hook_info.relative_timing == LifecycleConstants.APP_LIFECYCLE_TIMING_POST:
                     lifecycle_utils.create_local_registry_secrets(app_op, app, hook_info)
                     lifecycle_utils.add_pod_security_admission_controller_labels(
                         app_op, app, hook_info)
+                    self.post_apply(app)
                     return self._update_component_label(app_op, app)
             elif hook_info.operation == constants.APP_REMOVE_OP and \
                     hook_info.relative_timing == LifecycleConstants.APP_LIFECYCLE_TIMING_POST:
@@ -218,3 +229,97 @@ class IntelDevicePluginsAppLifecycleOperator(base.AppLifecycleOperator):
         except Exception:
             LOG.error("Failed to delete pods in namespace %s",
                       app_constants.HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR)
+
+    def _pre_update(self, app):
+        """Pre update actions
+
+        :param app: AppOperator.Application object
+        """
+        if app.status == constants.APP_APPLY_SUCCESS:
+            return
+        LOG.info(f"Running {app.name} app update to {app.version} version")
+
+        try:
+            cmd = [
+                "kubectl",
+                "--kubeconfig",
+                kubernetes.KUBERNETES_ADMIN_CONF,
+                "get",
+                "crds",
+                "-o",
+                "name",
+                "--request-timeout=30s"
+            ]
+            stdout, stderr = cutils.trycmd(*cmd)
+
+            # Filter and delete matching CRDs
+            if stdout:
+                crds = [
+                    crd.strip() for crd in stdout.splitlines()
+                    if "intel" in crd and any(k in crd for k in ["qat", "dsa",
+                                                                 "gpu"])
+                ]
+                for crd in crds:
+                    delete_cmd = [
+                        "kubectl",
+                        "--kubeconfig",
+                        kubernetes.KUBERNETES_ADMIN_CONF,
+                        "delete",
+                        crd,
+                        "--request-timeout=30s"
+                    ]
+                    d_stdout, d_stderr = cutils.trycmd(*delete_cmd)
+                    LOG.info(f"Deleted CRD: {crd}, stdout={d_stdout}, \
+                             stderr={d_stderr}, cmd={delete_cmd}")
+        except Exception as ex:
+            LOG.error("Failed to delete the crds" f"{ex}")
+
+    def post_apply(self, app):
+        """post apply actions to set the cpu request to 0
+
+        :param app: AppOperator.Application object
+        """
+        LOG.info(f"Running {app.name} post apply to {app.version} version")
+        patch = '[{"op":"replace",' \
+                '"path":"/spec/template/spec/containers/0/resources/requests",' \
+                '"value":{"cpu":"0m","memory":"0Mi"}}]'
+
+        try:
+            # Get all daemonsets in the intel-device-plugins-operator namespace
+            cmd = [
+                "kubectl",
+                "--kubeconfig",
+                kubernetes.KUBERNETES_ADMIN_CONF,
+                "-n", app_constants.HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR,
+                "get",
+                "daemonset",
+                "-o", "name",
+                "--request-timeout=30s"
+            ]
+            stdout, stderr = cutils.trycmd(*cmd)
+            if stderr and not stdout:
+                LOG.error(f"Failed to list daemonsets: {stderr}")
+                return
+
+            daemonsets = stdout.splitlines()
+            if not daemonsets:
+                LOG.warning("No daemonsets found in "
+                            f"{app_constants.HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR} namespace")
+                return
+            # Loop through each daemonset and patch cpu request
+            for ds in daemonsets:
+                patch_cmd = [
+                    "kubectl",
+                    "--kubeconfig",
+                    kubernetes.KUBERNETES_ADMIN_CONF,
+                    "-n", app_constants.HELM_NS_INTEL_DEVICE_PLUGINS_OPERATOR,
+                    "patch",
+                    ds,
+                    "--type=json",
+                    f"-p={patch}",
+                    "--request-timeout=30s"
+                ]
+                p_stdout, p_stderr = cutils.trycmd(*patch_cmd)
+                LOG.info(f"{app.name} app: patched {ds}, stdout={p_stdout}, stderr={p_stderr}")
+        except Exception as ex:
+            LOG.error(f"Failed to apply the cpu request: {ex}")

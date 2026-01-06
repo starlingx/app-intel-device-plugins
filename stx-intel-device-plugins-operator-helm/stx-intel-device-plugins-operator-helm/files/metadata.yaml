@@ -15,7 +15,10 @@ upgrades:
 supported_k8s_version:
   minimum: 1.24.4
 
+dependent_apps:
+  - name: node-feature-discovery
+    version: \d+\.\d+-\d+
+    action: apply
+
 behavior:
-  evaluate_reapply:
-    after:
-      - node-feature-discovery
+  platform_managed_app: yes
