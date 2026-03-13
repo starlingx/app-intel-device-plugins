@@ -6,3 +6,6 @@ SOURCE_PATCHES="../files/0001-operator-add-possibility-to-use-a-secret-for-plugi
 COMMAND=bash
 SCRIPT=build-intel-device-plugins-image.sh
 ARGS=intel_gpu_init
+POSTBUILD_REMOVE_PYTHON_PACKAGES=
+POSTBUILD_REMOVE_OS_PACKAGES=
+POSTBUILD_COMMAND=
